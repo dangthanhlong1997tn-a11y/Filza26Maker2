@@ -10,7 +10,7 @@ jobs:
           REPO="GeoSn0w/Filza26Maker"
           git clone "https://github.com/${REPO}.git"
           cd Filza26Maker
-          clang Filza26Maker.c -o maker
+          clang Filza26Maker.c -o maker -lcurl
           printf "\n\n\n" | ./maker
       - name: Upload IPA
         uses: actions/upload-artifact@v4
