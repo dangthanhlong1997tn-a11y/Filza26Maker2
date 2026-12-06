@@ -7,11 +7,13 @@ jobs:
     steps:
       - name: Build Filza IPA
         run: |
-          REPO="GeoSn0w/Filza26Maker"
-          git clone "https://github.com/${REPO}.git"
+          R="GeoSn0w/Filza26Maker"
+          git clone "https://github.com"
           cd Filza26Maker
-          DEB=$(curl -s "https://tigisoftware.com/cydia/Packages" | grep "Filename:.*filza" | awk '{print $2}' | sort -V | tail -n 1)
-          sed -i '' "s|http.*filza.*\.deb|https://tigisoftware.com/cydia/${DEB}|g" Filza26Maker.c
+          U="https://tigisoftware.com"
+          F=$(curl -sL -A "Cydia/0.9" "https://$U/Packages" | grep "Filename:.*filza" | awk '{print $2}' | tail -n 1)
+          sed -i '' "s|http.*filza.*\.deb|https://$U/$F|g" Filza26Maker.c
+          sed -i '' "s|curl_easy_setopt(curl, CURLOPT_URL|curl_easy_setopt(curl, CURLOPT_USERAGENT, \"Cydia/0.9\"); curl_easy_setopt(curl, CURLOPT_URL|g" Filza26Maker.c
           clang Filza26Maker.c -o maker -lcurl
           printf "\n\n\n" | ./maker
       - name: Upload IPA
