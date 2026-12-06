@@ -3,12 +3,13 @@ on:
   workflow_dispatch:
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: macos-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Run Maker Script
+      - name: Clone Original GeoSn0w Repo
         run: |
-          chmod +x Filza26Maker.sh
+          git clone https://github.com
+          cd Filza26Maker
+          chmod +x *.sh
           printf "\n\n\n" | ./Filza26Maker.sh
       - name: Upload IPA
         uses: actions/upload-artifact@v4
