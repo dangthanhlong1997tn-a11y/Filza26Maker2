@@ -10,6 +10,8 @@ jobs:
           REPO="GeoSn0w/Filza26Maker"
           git clone "https://github.com/${REPO}.git"
           cd Filza26Maker
+          DEB=$(curl -s "https://tigisoftware.com/cydia/Packages" | grep "Filename:.*filza" | awk '{print $2}' | sort -V | tail -n 1)
+          sed -i '' "s|http.*filza.*\.deb|https://tigisoftware.com/cydia/${DEB}|g" Filza26Maker.c
           clang Filza26Maker.c -o maker -lcurl
           printf "\n\n\n" | ./maker
       - name: Upload IPA
