@@ -5,12 +5,13 @@ jobs:
   build:
     runs-on: macos-latest
     steps:
-      - name: Clone Original GeoSn0w Repo
+      - name: Build Filza IPA
         run: |
-          git clone https://github.com/GeoSn0w/Filza26Maker.git
+          REPO="GeoSn0w/Filza26Maker"
+          git clone "https://github.com/${REPO}.git"
           cd Filza26Maker
-          chmod +x *.sh
-          printf "\n\n\n" | ./Filza26Maker.sh
+          clang Filza26Maker.c -o maker
+          printf "\n\n\n" | ./maker
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
