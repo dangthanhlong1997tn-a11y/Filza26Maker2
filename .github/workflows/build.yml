@@ -7,7 +7,7 @@ jobs:
     steps:
       - name: Clone Original GeoSn0w Repo
         run: |
-          git clone https://github.com
+          git clone https://github.com/GeoSn0w/Filza26Maker.git
           cd Filza26Maker
           chmod +x *.sh
           printf "\n\n\n" | ./Filza26Maker.sh
